@@ -1,0 +1,151 @@
+<!DOCTYPE html>  
+<html lang="zh">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>**母亲节礼盒**</title>  
+  
+<style>  
+body{  
+    margin:0;  
+    overflow:hidden;  
+    font-family:Arial, sans-serif;  
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    height:100vh;  
+}  
+  
+/* **礼盒** */  
+.box{  
+    position:relative;  
+    width:200px;  
+    height:200px;  
+    cursor:pointer;  
+    transition:1s;  
+}  
+  
+/* **盒子底部** */  
+.box .base{  
+    position:absolute;  
+    bottom:0;  
+    width:100%;  
+    height:70%;  
+    background:#ff6b81;  
+    border-radius:10px;  
+}  
+  
+/* **盒子盖子** */  
+.box .lid{  
+    position:absolute;  
+    top:0;  
+    width:100%;  
+    height:40%;  
+    background:#ff4757;  
+    border-radius:10px;  
+    transform-origin:bottom;  
+    transition:1s;  
+}  
+  
+/* **丝带** */  
+.ribbon{  
+    position:absolute;  
+    width:30px;  
+    height:100%;  
+    background:white;  
+    left:50%;  
+    transform:translateX(-50%);  
+}  
+  
+.card{  
+    position:absolute;  
+    background:rgba(255,255,255,0.9);  
+    padding:30px;  
+    border-radius:20px;  
+    text-align:center;  
+    max-width:90%;  
+    opacity:0;  
+    transform:translateY(40px);  
+    transition:1.2s;  
+}  
+  
+/* **打开状态** */  
+.open .lid{  
+    transform:rotateX(-120deg);  
+}  
+  
+.open .card{  
+    opacity:1;  
+    transform:translateY(0);  
+}  
+  
+/* **花朵** */  
+.flower{  
+    position:absolute;  
+    top:-40px;  
+    font-size:22px;  
+    animation:fall linear infinite;  
+}  
+  
+@keyframes fall{  
+    to{ transform:translateY(110vh) rotate(360deg);}  
+}  
+</style>  
+</head>  
+  
+<body>  
+  
+<!-- **音乐（微信点击后播放）** -->  
+<audio id="bgMusic" loop>  
+    <source src="music.mp3" type="audio/mpeg">  
+</audio>  
+  
+<div class="box" id="giftBox" onclick="openBox()">  
+  
+    <div class="lid"></div>  
+    <div class="base"></div>  
+    <div class="ribbon"></div>  
+  
+    <div class="card">  
+        <h2>💐 **母亲节快乐** 💐</h2>  
+        <p>  
+            **妈妈，**<br>  
+            **感谢您一直的爱与守护** ❤️<br><br>  
+            **您是我生命中最温暖的人。**<br>  
+            **祝您健康幸福每一天！**<br><br>  
+            —— **永远爱您的孩子** 💕  
+        </p>  
+    </div>  
+  
+</div>  
+  
+<script>  
+  
+// **打开礼盒**  
+function openBox(){  
+    document.getElementById("giftBox").classList.add("open");  
+    document.getElementById("bgMusic").play();  
+}  
+  
+// **花朵动画**  
+function createFlower(){  
+    const flower=document.createElement("div");  
+    flower.classList.add("flower");  
+    flower.innerText="🌸";  
+  
+    flower.style.left=Math.random()*100+"vw";  
+    flower.style.animationDuration=(3+Math.random()*5)+"s";  
+    flower.style.fontSize=(16+Math.random()*20)+"px";  
+  
+    document.body.appendChild(flower);  
+  
+    setTimeout(()=>flower.remove(),8000);  
+}  
+  
+setInterval(createFlower,300);  
+  
+</script>  
+  
+</body>  
+</html>  
